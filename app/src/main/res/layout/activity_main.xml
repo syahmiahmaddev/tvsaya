@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Full-Bleed Cinematic Hero Backdrop -->
+    <ImageView
+        android:id="@+id/heroBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <!-- Bottom-to-Top Vignette -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:background="@drawable/hero_gradient" />
+
+    <!-- Left-to-Right Vignette -->
+    <View
+        android:layout_width="640dp"
+        android:layout_height="400dp"
+        android:background="@drawable/hero_gradient_left" />
+
+    <!-- Main Content Column (shifted right of collapsed Left Rail) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="68dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+        <!-- Hero Billboard Info -->
+        <LinearLayout
+            android:id="@+id/heroContainer"
+            android:layout_width="560dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <!-- Brand + Content Type Tag -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.05"
+                    android:text="M"
+                    android:textColor="@color/netflix_red"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/heroBrandType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:letterSpacing="0.24"
+                    android:text="FILM"
+                    android:textColor="#E5E5E5"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/heroTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="8"
+                android:textColor="@color/text_primary"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <!-- Rich Metadata Row -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/heroMatch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:textColor="@color/accent_green"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/heroYear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:textColor="#D4D4D4"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/heroTypeBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/badge_outline"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="1dp"
+                    android:text="MOVIE"
+                    android:textColor="#E5E5E5"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/badge_outline"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="1dp"
+                    android:text="HD"
+                    android:textColor="#E5E5E5"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/heroOverview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="2dp"
+                android:maxLines="2"
+                android:shadowColor="#AA000000"
+                android:shadowRadius="4"
+                android:textColor="#D4D4D8"
+                android:textSize="13sp" />
+
+            <!-- Hero Action Buttons -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnHeroPlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/btn_tv_primary"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:nextFocusDown="@+id/rowsRecyclerView"
+                    android:nextFocusLeft="@+id/navHome"
+                    android:nextFocusRight="@+id/btnHeroDetails"
+                    android:paddingHorizontal="22dp"
+                    android:text="▶  Play"
+                    android:textAllCaps="false"
+                    android:textColor="#0B0B0D"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnHeroDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/btn_tv_secondary"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:nextFocusDown="@+id/rowsRecyclerView"
+                    android:nextFocusLeft="@+id/btnHeroPlay"
+                    android:nextFocusRight="@+id/btnHeroWatchlist"
+                    android:paddingHorizontal="18dp"
+                    android:text="ⓘ  More Info"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnHeroWatchlist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/btn_tv_secondary"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:nextFocusDown="@+id/rowsRecyclerView"
+                    android:nextFocusLeft="@+id/btnHeroDetails"
+                    android:paddingHorizontal="16dp"
+                    android:text="+ My List"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Category Rows -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rowsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingTop="4dp"
+            android:paddingBottom="28dp" />
+    </LinearLayout>
+
+    <!-- Collapsible Netflix-Style Left Navigation Rail -->
+    <LinearLayout
+        android:id="@+id/leftRail"
+        android:layout_width="68dp"
+        android:layout_height="match_parent"
+        android:background="#EB08080A"
+        android:elevation="14dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="24dp">
+
+        <!-- Brand Wordmark -->
+        <TextView
+            android:id="@+id/railBrandLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="26dp"
+            android:letterSpacing="0.1"
+            android:text="M"
+            android:textColor="@color/netflix_red"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Search -->
+        <LinearLayout
+            android:id="@+id/navSearch"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/nav_rail_item_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@+id/navHome"
+            android:nextFocusRight="@+id/btnHeroPlay"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <View
+                android:layout_width="3dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Search"
+                android:src="@drawable/ic_nav_search" />
+
+            <TextView
+                android:id="@+id/labelSearch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:singleLine="true"
+                android:text="Search"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Home -->
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/nav_rail_item_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@+id/navMovies"
+            android:nextFocusRight="@+id/btnHeroPlay"
+            android:nextFocusUp="@+id/navSearch"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <View
+                android:id="@+id/indicatorHome"
+                android:layout_width="3dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:background="@color/netflix_red" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Home"
+                android:src="@drawable/ic_nav_home" />
+
+            <TextView
+                android:id="@+id/labelHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:singleLine="true"
+                android:text="Home"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Movies -->
+        <LinearLayout
+            android:id="@+id/navMovies"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/nav_rail_item_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@+id/navTv"
+            android:nextFocusRight="@+id/btnHeroPlay"
+            android:nextFocusUp="@+id/navHome"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <View
+                android:id="@+id/indicatorMovies"
+                android:layout_width="3dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:background="@color/netflix_red"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Movies"
+                android:src="@drawable/ic_nav_movies" />
+
+            <TextView
+                android:id="@+id/labelMovies"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:singleLine="true"
+                android:text="Movies"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- TV Shows -->
+        <LinearLayout
+            android:id="@+id/navTv"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/nav_rail_item_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@+id/navAnime"
+            android:nextFocusRight="@+id/btnHeroPlay"
+            android:nextFocusUp="@+id/navMovies"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <View
+                android:id="@+id/indicatorTv"
+                android:layout_width="3dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:background="@color/netflix_red"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="TV Shows"
+                android:src="@drawable/ic_nav_tv" />
+
+            <TextView
+                android:id="@+id/labelTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:singleLine="true"
+                android:text="TV Shows"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Anime -->
+        <LinearLayout
+            android:id="@+id/navAnime"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/nav_rail_item_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@+id/navWatchlist"
+            android:nextFocusRight="@+id/btnHeroPlay"
+            android:nextFocusUp="@+id/navTv"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <View
+                android:id="@+id/indicatorAnime"
+                android:layout_width="3dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:background="@color/netflix_red"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Anime"
+                android:src="@drawable/ic_nav_anime" />
+
+            <TextView
+                android:id="@+id/labelAnime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:singleLine="true"
+                android:text="Anime"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- My List -->
+        <LinearLayout
+            android:id="@+id/navWatchlist"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/nav_rail_item_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusRight="@+id/btnHeroPlay"
+            android:nextFocusUp="@+id/navAnime"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <View
+                android:id="@+id/indicatorWatchlist"
+                android:layout_width="3dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:background="@color/netflix_red"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="My List"
+                android:src="@drawable/ic_nav_list" />
+
+            <TextView
+                android:id="@+id/labelWatchlist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:singleLine="true"
+                android:text="My List"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/loadingSpinner"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/netflix_red" />
+
+    <TextView
+        android:id="@+id/emptyStateText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="34dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="16sp"
+        android:visibility="gone" />
+</FrameLayout>

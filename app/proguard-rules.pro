@@ -1,0 +1,1 @@
+# Movir TV ProGuard Rules
